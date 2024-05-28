@@ -1,10 +1,18 @@
-Welcome to the SessionManager wiki
+# The Lazarus Framework Session Manager
 
- the following pages are a set guide on how to use the session manager along side the framework,
+The Lazaraus Framework Session Manager is a Sessions Handler Module designed to work with the Lazarus Framework.
+The Session Manager Module is designed to replace the Standard File Based Session Handler instead the sessions are stored within the database allowing for extra options and Additional Controls.
 
-# what is the session manager 
+# usage 
+in order to use this Script simply call 
 
-the session manager is a database driven session handler designed to store your sessions inside a database,
-all sessions are !inked by a unique session Id with each I'd storing all sessions in in a serialised form
+```
+use Lazarusphp/SessionManager
+```
+```
+$sessions = new Sessions();
+```
+# Known Issues
 
-the session manager is currently  dependent on the Lazarusphp database manager and cannot be used asa standalone project at thi time,
+When trying to do a garbage collection within session handler pdo returns an error stating not enough parameters found even though the parameter count matches the sql statment.
+
